@@ -1,0 +1,41 @@
+package Lec43;
+
+import java.util.Arrays;
+
+import Lec7.array1;
+
+public class Coin_Change_II {
+
+	public static void main(String[] args) {
+		int amount = 5;
+		int[] coin = { 1, 2, 5 };
+		int[][]dp = new int[coin.length][amount+1];
+		for (int[] a : dp) {
+			Arrays.fill(a, -1);
+		}
+		
+		System.out.println(Coin_Change_II(coin, amount, amount, dp));
+	}
+
+	public static int Coin_Change_II(int[] coins, int amount, int i, int[][]dp) {
+		if (amount==0) {
+			return 1;
+		}
+		if (i==coins.length) {
+			return 0;
+		}
+		if (dp[i][amount]!=-1) {
+			return dp[i][amount];
+		}
+		
+		
+		int exc = 0;
+		int inc = 0;
+		if (amount>=coins[i] ) {
+			inc= Coin_Change_II(coins, amount-coins[i], i, dp);
+		}
+		exc= Coin_Change_II(coins, amount, i+1, dp);
+		return dp[i][amount]=inc+exc;
+
+	}
+}

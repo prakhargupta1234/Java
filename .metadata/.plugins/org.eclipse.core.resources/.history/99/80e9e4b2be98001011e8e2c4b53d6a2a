@@ -1,0 +1,30 @@
+package Recursion_Assignment;
+
+import java.util.Scanner;
+
+import Lec5.replace0to5;
+
+public class Replace_all_0_s_with_5 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		String ans = "";
+		Replace_all_0_s_with_5(n, "");
+	}
+
+	private static int Replace_all_0_s_with_5(int n, String ans) {
+		if (n ==0) {
+			
+			return 0;
+		}
+		int idx = n = n % 10;
+
+		if (idx == 0) {
+			idx=5;
+		}
+		return Replace_all_0_s_with_5(n / 10, ans+idx);
+	}
+
+}

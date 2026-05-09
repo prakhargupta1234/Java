@@ -1,0 +1,65 @@
+package Contest;
+
+import java.util.*;
+
+public class No_Doubling {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner sc = new Scanner(System.in);
+		int t = sc.nextInt();
+
+		for (int i = 0; i < t; i++) {
+			int n = sc.nextInt();
+			long[] arr = new long[n];
+			for (int j = 0; j < args.length; j++) {
+				arr[j] = sc.nextLong();
+			}
+
+			No_Doubling(n, arr);
+		}
+	}
+
+	public static void No_Doubling(int n, long[] arr) {
+		TreeMap<Long, Integer> map = new TreeMap<>();
+
+		for (int i = 0; i < n; i++) {
+			long x = arr[i];
+			map.put(x, map.getOrDefault(x, 0) + 1);
+		}
+
+		List<Long> ans = new ArrayList<>();
+		long s = 0;
+
+		while (ans.size() < n) {
+			long largest = map.lastKey();
+			long x;
+
+			if (largest != s) {
+				x = largest;
+			} else if (map.size() == 1) {
+				x = largest;
+			} else {
+				NavigableMap<Long, Integer> head = map.headMap(largest, false);
+				x = head.lastKey();
+			}
+
+			ans.add(x);
+			if (map.get(x) == 1)
+				map.remove(x);
+			else
+				map.put(x, map.get(x) - 1);
+
+			s =s+ x;
+		}
+
+		for (int i = 0; i < n; i++) {
+			System.out.print(ans.get(i));
+			if (i < n - 1) {
+				System.out.print(" ");
+			}
+		}
+		System.out.println();
+	}
+
+}

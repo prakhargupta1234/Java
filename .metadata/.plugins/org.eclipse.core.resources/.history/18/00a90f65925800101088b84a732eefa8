@@ -1,0 +1,29 @@
+package Day2;
+
+public class LongestCommonPrefix {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		String[] s= {"flower","flow","flight"};
+		System.out.println(CommonPrefix(s));
+		
+	}
+	  public static String CommonPrefix(String[] s) {
+	        int [] freq=new int[26];
+	        String ans="";
+	        for (int i = 0; i < s.length; i++) {
+				for (int j = 0; j < s[i].length(); j++) {
+					int idx= s[i].charAt(i)-'a';
+					freq[idx]++;
+				}
+			}
+	        for (int i = 0; i < freq.length; i++) {
+	        	if (freq[i] == s.length) {
+					ans= ans+'a'+i;
+				}
+			}
+	        return ans;
+	        
+	    }
+
+}

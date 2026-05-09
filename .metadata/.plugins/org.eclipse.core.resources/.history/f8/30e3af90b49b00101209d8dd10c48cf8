@@ -1,0 +1,44 @@
+package LeetcodeContest;
+
+import java.awt.GradientPaint;
+
+public class Majority_Frequency_Characters {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		String s="aaabbbccdddde©leetcode";
+		System.out.println(Majority_Frequency_Characters(s));
+	}
+    public static String Majority_Frequency_Characters(String s) {
+        String ans="";
+        int [] freq= new int[26];
+        
+        for (int i = 0; i < s.length(); i++) {
+			char ch= s.charAt(i);
+			freq[ch-'a']++;
+		}
+        
+        int max=0;
+        int maxg=0;
+        for (int f = 1; f <=100; f++) {
+			String g="";
+			for (int i = 0; i < 26; i++) {
+				
+				if (freq[i]==f) {
+					g= g+(char)(i+'a');
+				}
+			}
+			
+			int size= g.length();
+			if (size>max||(size==max&&f>maxg)) {
+				max= size;
+				maxg=f;
+				ans=g;
+				
+				
+			}
+		}
+        
+        return ans;
+    }
+}

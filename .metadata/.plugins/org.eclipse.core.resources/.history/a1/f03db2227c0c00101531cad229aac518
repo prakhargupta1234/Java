@@ -1,0 +1,8 @@
+package Lecc0;
+
+public class Demo{
+	public static void mani (String args[]) {
+		System.out.println("Hello");
+	}
+	
+}

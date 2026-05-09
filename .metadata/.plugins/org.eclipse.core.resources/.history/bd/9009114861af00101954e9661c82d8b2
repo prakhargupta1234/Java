@@ -1,0 +1,10 @@
+package Contest;
+
+public class High_Score_Easy_Version {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

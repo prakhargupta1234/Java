@@ -1,0 +1,36 @@
+package Lec1;
+
+public class Lottery_Game_2 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+	int l = 87;
+		
+		if(l>=15 && l<=20) {
+			if(l>=15 && l<=80) {
+			System.out.println(" Hero Bike");}
+			else {
+				System.out.println("KTM");
+			}
+		}
+		
+		else if(l>=50 && l<=80) {
+			System.out.println("Cycle");
+		}
+		else if(l>=100 && l<=200) {
+			System.out.println("Car");
+		}
+		else if(l>=250 && l<=300) {
+			System.out.println("MAC BOOK");
+		}
+		else if(l>=1200 && l<=1400) {
+			System.out.println("Kurkure");
+		}
+		else {
+			System.out.println("Happy Birthday..!!");
+		}
+		
+
+	}
+
+}

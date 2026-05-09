@@ -1,0 +1,22 @@
+package Collection;
+
+import java.util.ArrayList;
+
+public class Arraylist2 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		ArrayList<Integer> list = new ArrayList<Integer>();		
+
+		list.add(21);
+		list.add(432);
+		list.add(87);
+		list.add(123432);
+		list.add(2);
+		
+		System.out.println(list.get(0));
+
+	}
+
+}

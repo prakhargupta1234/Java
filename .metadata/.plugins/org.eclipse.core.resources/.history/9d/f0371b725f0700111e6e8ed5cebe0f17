@@ -1,0 +1,88 @@
+package Contest;
+
+import java.util.Scanner;
+
+public class Near_Yet_Far {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner sc = new Scanner(System.in);
+		int t= sc.nextInt();
+		for (int i = 0; i < t; i++) {
+			int n = sc.nextInt();
+			int k= sc.nextInt();
+			long [] arr= new long[n];
+			for (int j = 0; j < arr.length; j++) {
+				arr[j]= sc.nextLong();
+			}
+			
+			System.out.println(Near_Yet_Far(n , k , arr));
+			
+			 
+		   
+		}
+	}
+
+	private static long Near_Yet_Far(int n, int k, long[] arr) {
+		 if (n< 2) {
+		        System.out.println(0);
+		        continue;
+		    }
+		    
+		    long maxScore = 0;
+		    
+		    if (K == 2) {
+		        // Logic for K=2: Must stay in the same parity (Odd or Even)
+		        // Odd indices (0, 2, 4...)
+		        long minOdd = Long.MAX_VALUE, maxOdd = Long.MIN_VALUE;
+		        for (int i = 0; i < N; i += 2) {
+		            minOdd = Math.min(minOdd, A[i]);
+		            maxOdd = Math.max(maxOdd, A[i]);
+		        }
+		        maxScore = Math.max(maxScore, maxOdd - minOdd);
+		        
+		        // Even indices (1, 3, 5...)
+		        long minEven = Long.MAX_VALUE, maxEven = Long.MIN_VALUE;
+		        for (int i = 1; i < N; i += 2) {
+		            minEven = Math.min(minEven, A[i]);
+		            maxEven = Math.max(maxEven, A[i]);
+		        }
+		        maxScore = Math.max(maxScore, maxEven - minEven);
+		        
+		    } else {
+		        // Logic for K >= 3: Can pick any two indices as long as they aren't adjacent
+		        // We use a prefix min/max to find the best pair (i, j) where j >= i + 2
+		        long runningMin = A[0];
+		        long runningMax = A[0];
+		        
+		        for (int j = 2; j < N; j++) {
+		            // Update running min/max of everything at least 2 steps behind
+		            runningMin = Math.min(runningMin, A[j - 2]);
+		            runningMax = Math.max(runningMax, A[j - 2]);
+		            
+		            // Check score with current element
+		            maxScore = Math.max(maxScore, Math.abs(A[j] - runningMin));
+		            maxScore = Math.max(maxScore, Math.abs(A[j] - runningMax));
+		        }
+		        
+		        // Also check if index 1 (the second element) can be paired with anything
+		        // (Index 1 can be paired with index 3, 4, 5...)
+		        if (N > 3) {
+		            long runningMinFromIdx1 = A[1];
+		            long runningMaxFromIdx1 = A[1];
+		            for (int j = 3; j < N; j++) {
+		                runningMinFromIdx1 = Math.min(runningMinFromIdx1, A[j-2]); // This logic is covered by the loop above
+		            }
+		        }
+		        // Actually, the loop above j=2 to N covers all non-adjacent pairs effectively.
+		    }
+		    
+		    System.out.println(maxScore);
+	}
+
+}
+
+
+
+
+

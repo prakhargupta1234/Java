@@ -1,0 +1,16 @@
+package Lec43;
+
+public class Edit_Distance {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		String s="FOOD";
+		String t= "MONEY";
+	}
+	
+	public static int Min_Opp(String s, String t, int i, int j) {
+		int ans=0;
+		
+	}
+
+}

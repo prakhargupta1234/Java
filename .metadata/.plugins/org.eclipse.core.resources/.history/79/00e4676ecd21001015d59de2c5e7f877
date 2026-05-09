@@ -1,0 +1,29 @@
+package Collection;
+
+import java.util.ArrayList;
+
+public class listiterator {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		ArrayList<String> list = new ArrayList<>();	
+		list.add("Apple");
+		list.add("Banana");
+		list.add("Grapes");
+		list.add("Oranges");
+		list.add("SugarCane");
+		
+		for(int i=0; i<list.size(); i++) {
+			System.out.println("fruit :"+list.get(i));
+		}
+		System.out.println();
+		
+		for(String s : list) {
+			System.out.println("fruit :"+s);
+		}
+		
+
+
+	}
+
+}

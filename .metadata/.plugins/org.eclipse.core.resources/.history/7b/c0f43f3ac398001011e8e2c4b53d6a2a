@@ -1,0 +1,10 @@
+package Recursion_Assignment;
+
+public class Nth_Triangle_Recursion {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

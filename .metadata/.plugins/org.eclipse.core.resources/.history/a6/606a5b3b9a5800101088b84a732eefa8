@@ -1,0 +1,19 @@
+package Day2;
+
+public class PowerofThree {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+System.out.println(isPower(45));
+	}
+
+	public static boolean isPower(int n) {
+	for (int i = 0; i <n/3; i++) {
+		if (3*i==n) {
+			return true;
+		}
+	}
+	return false;
+	}
+
+}

@@ -1,0 +1,43 @@
+package Sorting;
+
+public class QuickSort {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		int[] arr= {4,6,2,5,7,9,1,3};
+		QuickSort(arr, 0, arr.length-1);
+		for (int i = 0; i < arr.length; i++) {
+			System.out.print(arr[i]+" ");
+		}
+	}
+	
+	public static void QuickSort(int[] arr, int low, int high) {
+		if (low>=high) {
+			return;
+		}
+		
+		int idx= Partition(arr, low, high);
+		QuickSort(arr, low, idx-1);
+		QuickSort(arr, idx+1, high);
+	}
+
+	private static int Partition(int[] arr, int low, int high) {
+		
+		int item = arr[low];
+		int idx= low;
+		for (int i = low; i <high; i++) {
+			if (arr[i]<= item) {
+				int temp = arr[i];
+				arr[i]= arr[idx];
+				arr[idx]= temp;
+				idx++;
+			}
+		}
+		int temp = arr[low];
+		arr[low]= arr[idx];
+		arr[idx]= temp;
+		return idx;
+	}
+	
+
+}

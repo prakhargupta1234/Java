@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;ArrayTargetSumTriplet.java&apos; to &apos;Crux_Np_25_Mar/src/Array_Assignment1&apos;&#x0D;&#x0A;- Original project: &apos;Crux_Np_25_Mar&apos;&#x0D;&#x0A;- Destination element: &apos;Crux_Np_25_Mar/src/Array_Assignment1&apos;&#x0D;&#x0A;- Original element: &apos;ArrayTargetSumTriplet.java&apos;" description="Copy compilation unit" destination="/src&lt;Array_Assignment1" element1="/src&lt;{ArrayTargetSumTriplet.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1753766816285" units="1" version="1.0"/>
+</session>

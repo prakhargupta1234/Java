@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Move element &apos;Check_Balanced_String.java&apos; to &apos;String.Faulty_Keyboard.java&apos;&#x0D;&#x0A;- Original project: &apos;DSA&apos;&#x0D;&#x0A;- Destination element: &apos;String.Faulty_Keyboard.java&apos;&#x0D;&#x0A;- Original element: &apos;Tree.Check_Balanced_String.java&apos;&#x0D;&#x0A;- Update references to refactored element" description="Move compilation unit" destination="/src&lt;String{Faulty_Keyboard.java" element1="/src&lt;Tree{Check_Balanced_String.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.move" patterns="*" policy="org.eclipse.jdt.ui.moveResources" qualified="false" references="true" stamp="1757680861980" units="1" version="1.0"/>
+</session>

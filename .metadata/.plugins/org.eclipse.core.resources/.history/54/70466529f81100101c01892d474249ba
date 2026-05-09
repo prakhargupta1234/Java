@@ -1,0 +1,31 @@
+package Lec2;
+
+public class Pattern6 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		int n = 5;
+		int space = 0;
+		int star = 5;
+		int row = n;
+		while(row <= n) {
+			int j=0;
+			while(j<= space) {
+				System.out.print("   ");
+				space++;
+			}
+			while(star <=  n) {
+				System.out.print(" * ");
+				star++;
+			}
+			System.out.println();
+			space= space+2;
+			star--;
+			row ++;
+			
+		}
+
+	}
+
+}

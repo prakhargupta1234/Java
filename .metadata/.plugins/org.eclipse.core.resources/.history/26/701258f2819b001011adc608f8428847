@@ -1,0 +1,10 @@
+package Lec43;
+
+public class Longest_Common_Subsequence {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

@@ -1,0 +1,103 @@
+import java.util.*;
+import java.io.*;
+
+public class main {
+    static boolean[] isPrime;
+
+    static void sieve(int max) {
+        isPrime = new boolean[max + 1];
+        Arrays.fill(isPrime, true);
+        isPrime[0] = isPrime[1] = false;
+        for (int p = 2; p * p <= max; p++) {
+            if (isPrime[p]) {
+                for (int i = p * p; i <= max; i += p) isPrime[i] = false;
+            }
+        }
+    }
+
+    static class State {
+        int maxP;
+        long minS;
+        State(int maxP, long minS) {
+            this.maxP = maxP;
+            this.minS = minS;
+        }
+    }
+
+    public static void main(String[] args) throws IOException {
+        sieve(10005);
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        int T = sc.nextInt();
+
+        while (T-- > 0) {
+            int N = sc.nextInt();
+            List<Integer> pos1 = new ArrayList<>();
+            List<Integer> pos2 = new ArrayList<>();
+            for (int i = 0; i < N; i++) {
+                if (sc.nextInt() == 1) pos1.add(i);
+                else pos2.add(i);
+            }
+
+            int c1 = pos1.size(), c2 = pos2.size();
+            
+            // Precompute how many 2s are to the left of each 1, and vice versa
+            // This allows O(1) swap cost calculation during DP
+            int[] twosToLeftOfOne = new int[c1];
+            for (int i = 0; i < c1; i++) {
+                int count = 0;
+                for (int p2 : pos2) if (p2 < pos1.get(i)) count++;
+                twosToLeftOfOne[i] = count;
+            }
+
+            int[] onesToLeftOfTwo = new int[c2];
+            for (int j = 0; j < c2; j++) {
+                int count = 0;
+                for (int p1 : pos1) if (p1 < pos2.get(j)) count++;
+                onesToLeftOfTwo[j] = count;
+            }
+
+            State[][] dp = new State[c1 + 1][c2 + 1];
+            for (State[] row : dp) Arrays.fill(row, new State(-1, Long.MAX_VALUE));
+
+            dp[0][0] = new State(0, 0);
+
+            for (int i = 0; i <= c1; i++) {
+                for (int j = 0; j <= c2; j++) {
+                    if (dp[i][j].maxP == -1) continue;
+
+                    int currentSum = i + j * 2;
+
+                    // Option: Place a 1
+                    if (i < c1) {
+                        // Swaps = how many 2s that were originally to the left of this 1
+                        // are NOT yet placed (meaning they are now to its right).
+                        int cost = Math.max(0, twosToLeftOfOne[i] - j);
+                        update(dp, i + 1, j, dp[i][j], currentSum + 1, cost);
+                    }
+
+                    // Option: Place a 2
+                    if (j < c2) {
+                        // Swaps = how many 1s that were originally to the left of this 2
+                        // are NOT yet placed.
+                        int cost = Math.max(0, onesToLeftOfTwo[j] - i);
+                        update(dp, i, j + 1, dp[i][j], currentSum + 2, cost);
+                    }
+                }
+            }
+            System.out.println(dp[c1][c2].minS);
+        }
+    }
+
+    static void update(State[][] dp, int ni, int nj, State curr, int nSum, int cost) {
+        int nMaxP = curr.maxP + (isPrime[nSum] ? 1 : 0);
+        long nMinS = curr.minS + cost;
+
+        if (nMaxP > dp[ni][nj].maxP) {
+            dp[ni][nj].maxP = nMaxP;
+            dp[ni][nj].minS = nMinS;
+        } else if (nMaxP == dp[ni][nj].maxP) {
+            dp[ni][nj].minS = Math.min(dp[ni][nj].minS, nMinS);
+        }
+    }
+}

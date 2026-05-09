@@ -1,0 +1,126 @@
+package Contest;
+
+import java.util.Arrays;
+import java.util.*;
+
+public class Prime_Prefixes {
+
+	static boolean[] isPrime;
+
+    static void sieve(int max) {
+        isPrime = new boolean[max + 1];
+        Arrays.fill(isPrime, true);
+        isPrime[0] = isPrime[1] = false;
+
+        for (int p = 2; p * p <= max; p++) {
+            if (isPrime[p]) {
+                for (int i = p * p; i <= max; i += p) {
+                    isPrime[i] = false;
+                }
+            }
+        }
+    }
+
+    static class State {
+        int maxP;
+        long minS;
+
+        State(int maxP, long minS) {
+            this.maxP = maxP;
+            this.minS = minS;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        sieve(10005);
+
+        Scanner sc = new Scanner(System.in);
+        int T = sc.nextInt();
+
+        for (int t = 0; t < T; t++) {
+            int N = sc.nextInt();
+            int[] A = new int[N];
+
+            List<Integer> pos1 = new ArrayList<>();
+            List<Integer> pos2 = new ArrayList<>();
+
+            for (int i = 0; i < N; i++) {
+                A[i] = sc.nextInt();
+                if (A[i] == 1)
+                    pos1.add(i);
+                else
+                    pos2.add(i);
+            }
+
+            System.out.println(solve(N, pos1, pos2));
+        }
+
+        sc.close();
+    }
+
+    private static long solve(int N, List<Integer> pos1, List<Integer> pos2) {
+
+        int count1 = pos1.size();
+        int count2 = pos2.size();
+
+        State[][] dp = new State[count1 + 1][count2 + 1];
+
+        for (int i = 0; i <= count1; i++) {
+            for (int j = 0; j <= count2; j++) {
+                dp[i][j] = new State(-1, Long.MAX_VALUE);
+            }
+        }
+
+        dp[0][0] = new State(0, 0);
+
+        for (int i = 0; i <= count1; i++) {
+            for (int j = 0; j <= count2; j++) {
+
+                if (dp[i][j].maxP == -1)
+                    continue;
+
+                int currentSum = i * 1 + j * 2;
+
+                // Add 1
+                if (i < count1) {
+                    update(dp, i + 1, j, dp[i][j],
+                            currentSum + 1,
+                            pos1.get(i),
+                            i + j);
+                }
+
+                // Add 2
+                if (j < count2) {
+                    update(dp, i, j + 1, dp[i][j],
+                            currentSum + 2,
+                            pos2.get(j),
+                            i + j);
+                }
+            }
+        }
+
+        return dp[count1][count2].minS;
+    }
+
+    private static void update(State[][] dp,
+                               int nextI,
+                               int nextJ,
+                               State curr,
+                               int nextSum,
+                               int originalPos,
+                               int currentIdx) {
+
+        int newMaxP = curr.maxP + (isPrime[nextSum] ? 1 : 0);
+        long newMinS = curr.minS + Math.abs(originalPos - currentIdx);
+
+        if (newMaxP > dp[nextI][nextJ].maxP) {
+            dp[nextI][nextJ].maxP = newMaxP;
+            dp[nextI][nextJ].minS = newMinS;
+        } else if (newMaxP == dp[nextI][nextJ].maxP) {
+            dp[nextI][nextJ].minS =
+                    Math.min(dp[nextI][nextJ].minS, newMinS);
+        }
+    }
+}
+

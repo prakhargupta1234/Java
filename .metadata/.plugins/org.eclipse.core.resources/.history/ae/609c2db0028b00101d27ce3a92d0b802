@@ -1,0 +1,25 @@
+package Lec37;
+
+import java.util.*;
+
+public class Hashmap {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		HashMap<String, Integer> map = new HashMap<String, Integer>();
+		//add
+		map.put("RAM",1000000);
+		map.put("SHAYAM",1000000);
+		map.put("HARI",1000000);
+		map.put("KRISHNA",1000000);
+		map.put("GOVING",1000000);
+		map.put("HARISH",1000000);
+		map.put("SOMESH",1000000);
+		map.put("HARISH",1000000);
+		System.out.println(map);
+		
+		System.out.println(map.get("RAMA"));
+		System.out.println(map.get("RAM"));
+	}
+
+}

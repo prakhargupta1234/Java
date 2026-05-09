@@ -1,0 +1,20 @@
+package Day2;
+
+public class PowerofThree {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+System.out.println(isPower(45));
+	}
+
+	public static boolean isPower(int n) {
+		if (n==0&&n!=1) {
+			return false;
+		}
+		if (n==1) {
+			return true;
+		}
+		return isPower(n/3);
+	}
+
+}
